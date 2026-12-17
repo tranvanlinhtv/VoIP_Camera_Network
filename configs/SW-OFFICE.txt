@@ -1,0 +1,22 @@
+enable
+configure terminal
+hostname SW-OFFICE
+vlan 10
+ name DATA_CAMERA
+vlan 20
+ name VOICE
+exit
+interface fa0/1
+ switchport mode trunk
+exit
+interface range fa0/2 - 3
+ switchport mode access
+ switchport access vlan 10
+ switchport voice vlan 20
+exit
+interface range fa0/4 - 5
+ switchport mode access
+ switchport access vlan 10
+exit
+end
+write memory
